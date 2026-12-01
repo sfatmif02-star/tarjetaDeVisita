@@ -44,6 +44,18 @@ export default function App() {
 
   const handleReset = () => setTilt({ x: 0, y: 0 });
 
+  const openLink = (e: React.MouseEvent, url: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const openMail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.location.href = 'mailto:dise%C3%B1owebsalma@gmail.com';
+  };
+
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0c] font-sans text-white flex flex-col items-center justify-center p-6">
       {/* Fondo ambiental */}
@@ -77,7 +89,10 @@ export default function App() {
             const t = e.touches[0];
             if (t) handleMove(t.clientX, t.clientY, e.currentTarget as HTMLElement);
           }}
-          onClick={() => setFlipped((f) => !f)}
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest('a')) return;
+            setFlipped((f) => !f);
+          }}
         >
           {/* Brillo sutil */}
           <div
@@ -175,7 +190,7 @@ export default function App() {
                   href="https://salmafatmi.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={(e) => openLink(e, 'https://salmafatmi.vercel.app/')}
                   className="group relative flex items-center justify-center gap-2.5 rounded-xl border border-[#d4af37]/60 bg-gradient-to-r from-[#d4af37]/15 via-[#d4af37]/25 to-[#d4af37]/15 px-4 py-3.5 text-sm font-semibold tracking-wider text-[#f5d878] uppercase transition-all duration-300 hover:bg-[#d4af37]/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.25)] hover:border-[#d4af37] active:scale-[0.97]"
                 >
                   <Globe size={16} className="text-[#d4af37]" />
@@ -187,8 +202,8 @@ export default function App() {
                 </a>
 
                 <a
-                  href="mailto:diseñowebsalma@gmail.com"
-                  onClick={(e) => e.stopPropagation()}
+                  href="mailto:dise%C3%B1owebsalma@gmail.com"
+                  onClick={openMail}
                   className="group flex items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 text-sm font-medium tracking-wider text-white/85 uppercase transition-all duration-300 hover:bg-white/[0.09] hover:border-white/30 active:scale-[0.97]"
                 >
                   <Mail size={16} className="text-cyan-400/90" />
@@ -199,7 +214,7 @@ export default function App() {
                   href="https://github.com/sfatmif02-star"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={(e) => openLink(e, 'https://github.com/sfatmif02-star')}
                   className="group flex items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 text-sm font-medium tracking-wider text-white/85 uppercase transition-all duration-300 hover:bg-white/[0.09] hover:border-white/30 active:scale-[0.97]"
                 >
                   <Github size={16} className="text-white/80" />
